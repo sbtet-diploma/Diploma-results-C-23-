@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diploma C23 Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f6f9;
+  }
+
+  .topbar {
+    background-color: #1f5f8b;
+    color: white;
+    padding: 6px 20px;
+    font-size: 13px;
+    text-align: right;
+  }
+
+  /* HEADER */
+  .header {
+    background: #fff;
+    padding: 15px 20px;
+    border-bottom: 3px solid #f57c00;
+    display: flex;
+    justify-content: center;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* logos close to text */
+  }
+
+  .header-content img {
+    height: 60px;
+  }
+
+  .header-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #003366;
+    line-height: 1.4;
+  }
+
+  /* NAV */
+  .nav {
+    position: absolute;
+    right: 40px;
+    top: 70px;
+  }
+
+  .nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #003366;
+    font-weight: 500;
+  }
+
+  /* BANNER */
+  .banner {
+    background: linear-gradient(to right, #0b2a5b, #1f5f8b);
+    color: white;
+    padding: 35px 60px;
+  }
+
+  .banner h1 {
+    margin: 0;
+    font-size: 34px;
+  }
+
+  .breadcrumb {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  /* FORM */
+  .container {
+    padding: 40px 80px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    color: #1f5f8b;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ddd;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  .form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  input, select {
+    margin-top: 5px;
+    padding: 8px;
+    width: 220px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  button {
+    padding: 9px 20px;
+    background-color: #2b6cb0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #1e4f88;
+  }
+
+  /* ✅ ONLY ADDITION (IMAGE) */
+  #resultImage {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  #resultImage img {
+    width: 95vw;
+    max-height: 85vh;
+    object-fit: contain;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  A+ A A- &nbsp;&nbsp; Screen Reader &nbsp;&nbsp; Skip to Main Content
+</div>
+
+<!-- HEADER -->
+<div class="header">
+
+  <div class="header-content">
+
+    <!-- LEFT LOGO -->
+    <img src="https://media.licdn.com/dms/image/v2/D560BAQG71ltF7FHEwg/company-logo_200_200/company-logo_200_200/0/1705517714740?e=2147483647&v=beta&t=sr3xgGq0BJLP4p13JA2cNK8K8JFto6hy1zoRkUp1BpQ">
+
+    <!-- TITLE -->
+    <div class="header-title">
+      STATE BOARD OF <br>
+      TECHNICAL EDUCATION & TRAINING
+    </div>
+
+    <!-- RIGHT LOGO -->
+    <img src="https://media.licdn.com/dms/image/v2/D560BAQEIlMoRFAXWUw/company-logo_200_200/company-logo_200_200/0/1685447294880/department_of_technical_education_andhra_pradesh_logo?e=2147483647&v=beta&t=myz5WAzINJr8clBN11JUrrYTJzzAj8WjczVoWyF2zHw">
+
+  </div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <a href="#">Home</a>
+  <a href="#">Contact</a>
+  <a href="#">Login</a>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <h1>Diploma C23 Results</h1>
+  <div class="breadcrumb">Home / Diploma Results</div>
+</div>
+
+<!-- FORM -->
+<div class="container">
+
+  <div class="section-title">Diploma Results</div>
+
+  <form id="resultForm">
+    <div class="form-row">
+
+      <div>
+        <label>PIN: *</label><br>
+        <input type="text" id="pin" required>
+      </div>
+
+      <div>
+        <label>Enter Semester: *</label><br>
+        <select id="semester" required>
+          <option value="">--Select Semester--</option>
+          <option>Sem 1</option>
+          <option>Sem 3</option>
+          <option>Sem 4</option>
+          <option>Sem 5</option>
+          <option>Sem 6</option>
+        </select>
+      </div>
+
+      <div>
+        <button type="submit">SUBMIT</button>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- IMAGE RESULT -->
+  <div id="resultImage">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM_f4qLEXk7ixG4u0OES5I1y7fhoj3kFyqDQ&s">
+  </div>
+
+</div>
+
+<script>
+document.getElementById("resultForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // hide form (keep UI clean)
+  document.getElementById("resultForm").style.display = "none";
+
+  // show image ONLY
+  document.getElementById("resultImage").style.display = "block";
+});
+</script>
+
+</body>
+</html>
